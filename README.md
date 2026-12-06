@@ -107,6 +107,40 @@ The database export is available in the `database` folder.
 - OTP-based password recovery is implemented.
 - Sensitive configuration details are maintained separately using environment variables.
 
+## Project Screenshots
+
+### Home Page
+![Home Page](screenshots/home.png)
+
+### Login Page
+![Login Page](screenshots/login.png)
+
+### Dashboard
+![Dashboard](screenshots/dashboard.png)
+
+### Donations
+![Donation Form](screenshots/donation1.png)
+![Donation Records](screenshots/donation2.png)
+
+### Inventory
+![Inventory Overview](screenshots/inventory1.png)
+![Inventory Records](screenshots/inventory2.png)
+
+### Beneficiaries
+![Beneficiary Form](screenshots/benificiary1.png)
+![Beneficiary Records](screenshots/benificiary2.png)
+
+### Distribution
+![Distribution Form](screenshots/distribution1.png)
+![Distribution Records](screenshots/distribution2.png)
+
+### NGO-to-NGO Transfer
+![Transfer Request Form](screenshots/transfer1.png)
+![Transfer Requests](screenshots/transfer2.png)
+
+### Forgot Password
+![Forgot Password and OTP](screenshots/forgot%20password.png)
+
 ## Future Enhancements
 
 - Additional reporting and analytics features.
