@@ -1,0 +1,454 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>NGO Management System</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='css/home.css') }}">
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar">
+
+    <div class="logo">
+        <i class="fa-solid fa-hand-holding-heart"></i>
+        NGO Connect
+    </div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#about">About Us</a>
+        <a href="#activities">Our Activities</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+    <div class="nav-buttons">
+        <a href="/ngo/login" class="login-btn">NGO Login</a>
+        <a href="/ngo/register" class="register-btn">Register</a>
+    </div>
+
+</header>
+
+
+<!-- HERO SECTION -->
+<section class="hero" id="home">
+
+    <div class="hero-content">
+
+        <p class="small-heading">
+            WELCOME TO NGO CONNECT
+        </p>
+
+        <h1>
+            One Movement,<br>
+            <span>Many Ways</span><br>
+            to Bring Change.
+        </h1>
+
+        <p class="hero-description">
+            One Platform. Endless Ways to Give.
+            Together, We Can Make a Difference.
+        </p>
+
+        <div class="hero-buttons">
+
+            <a href="/ngo/register" class="main-btn">
+                Join With Us
+                <i class="fa-solid fa-arrow-right"></i>
+            </a>
+
+            <a href="#about" class="outline-btn">
+                Explore More
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ABOUT SECTION -->
+<section class="about" id="about">
+
+    <div class="about-image">
+        <img
+        src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=1000"
+        alt="Children receiving support">
+    </div>
+
+    <div class="about-content">
+
+        <span class="section-label">ABOUT OUR MISSION</span>
+
+        <h2>
+            Every Helping Hand
+            Creates <span>Hope.</span>
+        </h2>
+
+        <p>
+            Every person deserves a better life.
+            Many people in our society need support,
+            care and basic necessities.
+        </p>
+
+        <p>
+            Our NGO Management System provides a
+            platform to manage donations, maintain
+            inventory, distribute resources to
+            beneficiaries and coordinate with other NGOs.
+        </p>
+
+        <a href="#activities" class="about-btn">
+            Discover Our Work
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- DONATION CATEGORIES SECTION -->
+<section class="activities" id="activities">
+
+    <div class="section-heading">
+
+        <span class="section-label">WHAT WE DO</span>
+
+        <h2>Our Donation Categories</h2>
+
+        <p>
+            Different types of donations to support
+            people and communities in need.
+        </p>
+
+    </div>
+
+    <div class="activity-container">
+
+        <!-- FOOD -->
+        <div class="activity-card">
+
+            <img
+            src="https://images.unsplash.com/photo-1593113598332-cd288d649433?w=700"
+            alt="Food Donation">
+
+            <div class="card-content">
+
+                <div class="activity-icon">
+                    <i class="fa-solid fa-bowl-food"></i>
+                </div>
+
+                <h3>Food</h3>
+
+                <p>
+                    Providing food resources to people in need.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- CLOTHES -->
+        <div class="activity-card">
+
+            <img
+            src="https://images.unsplash.com/photo-1489987707025-afc232f7ea0f?w=700"
+            alt="Clothes Donation">
+
+            <div class="card-content">
+
+                <div class="activity-icon">
+                    <i class="fa-solid fa-shirt"></i>
+                </div>
+
+                <h3>Clothes</h3>
+
+                <p>
+                    Donating clothes to support needy families.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- MEDICINES -->
+        <div class="activity-card">
+
+            <img
+            src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=700"
+            alt="Medicines Donation">
+
+            <div class="card-content">
+
+                <div class="activity-icon">
+                    <i class="fa-solid fa-kit-medical"></i>
+                </div>
+
+                <h3>Medicines</h3>
+
+                <p>
+                    Supporting people through medicine donations.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- BOOKS -->
+        <div class="activity-card">
+
+            <img
+            src="https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=700"
+            alt="Books Donation">
+
+            <div class="card-content">
+
+                <div class="activity-icon">
+                    <i class="fa-solid fa-book"></i>
+                </div>
+
+                <h3>Books</h3>
+
+                <p>
+                    Providing books to support learning and education.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- EDUCATIONAL MATERIALS -->
+        <div class="activity-card">
+
+            <img
+            src="https://images.unsplash.com/photo-1509062522246-3755977927d7?w=700"
+            alt="Educational Materials">
+
+            <div class="card-content">
+
+                <div class="activity-icon">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                </div>
+
+                <h3>Educational Materials</h3>
+
+                <p>
+                    Donating educational materials for students.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- FINANCIAL DONATIONS -->
+        <div class="activity-card">
+
+            <img
+            src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=700"
+            alt="Financial Donations">
+
+            <div class="card-content">
+
+                <div class="activity-icon">
+                    <i class="fa-solid fa-hand-holding-dollar"></i>
+                </div>
+
+                <h3>Financial Donations</h3>
+
+                <p>
+                    Providing financial support for social causes.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- OTHER RESOURCES -->
+        <div class="activity-card">
+
+            <img
+            src="https://images.unsplash.com/photo-1469571486292-0ba58a3f068b?w=700"
+            alt="Other Resources">
+
+            <div class="card-content">
+
+                <div class="activity-icon">
+                    <i class="fa-solid fa-hand-holding-heart"></i>
+                </div>
+
+                <h3>Other Resources</h3>
+
+                <p>
+                    Supporting people with other essential resources.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- NGO TO NGO TRANSFER SECTION -->
+
+<section class="transfer-section">
+
+    <div class="transfer-wrapper">
+
+        <div class="transfer-content">
+
+            <span class="transfer-tag">
+                <i class="fa-solid fa-handshake-angle"></i>
+                WORKING TOGETHER FOR GOOD
+            </span>
+
+            <h2>
+                Together We Can
+                <span>Help More NGOs.</span>
+            </h2>
+
+            <p class="transfer-description">
+                Share resources. Support other NGOs.
+                Make sure every donation reaches the
+                people who need it most.
+            </p>
+
+            <div class="transfer-features">
+
+                <div class="transfer-feature">
+                    <i class="fa-solid fa-box-open"></i>
+                    <span>Share Available Resources</span>
+                </div>
+
+                <div class="transfer-feature">
+                    <i class="fa-solid fa-handshake"></i>
+                    <span>NGO-to-NGO Collaboration</span>
+                </div>
+
+                <div class="transfer-feature">
+                    <i class="fa-solid fa-arrows-rotate"></i>
+                    <span>Manage Transfer Requests</span>
+                </div>
+
+            </div>
+
+            <a href="/ngo/login" class="transfer-btn">
+                Explore Resource Transfer
+                <i class="fa-solid fa-arrow-right"></i>
+            </a>
+
+        </div>
+
+        <div class="transfer-visual">
+
+            <img
+            src="https://images.unsplash.com/photo-1559027615-cd4628902d4a?w=1000"
+            alt="Volunteers working together">
+
+            <div class="transfer-image-card">
+                <i class="fa-solid fa-heart"></i>
+                <div>
+                    <h4>Stronger Together</h4>
+                    <p>One mission. Many helping hands.</p>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- MISSION BANNER -->
+<section class="mission">
+
+    <div class="mission-content">
+
+        <span>BE THE REASON SOMEONE SMILES</span>
+
+        <h2>
+            Together We Can<br>
+            Make a Difference.
+        </h2>
+
+        <p>
+            Every donation matters. Every contribution
+            creates hope. Let's work together for a
+            better society.
+        </p>
+
+        <a href="/ngo/register" class="mission-btn">
+            Become a Part of Us
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- CONTACT SECTION -->
+<section class="contact" id="contact">
+
+    <span class="section-label">GET IN TOUCH</span>
+
+    <h2>Let's Work Together</h2>
+
+    <p>
+        Join hands with us to help people
+        and build a better future.
+    </p>
+
+    <a href="/ngo/register" class="contact-btn">
+        Join Our NGO Platform
+    </a>
+
+</section>
+
+
+<!-- FOOTER -->
+<footer>
+
+    <div class="footer-logo">
+        <i class="fa-solid fa-hand-holding-heart"></i>
+        NGO Connect
+    </div>
+
+    <p>
+        One Platform. Endless Ways to Give.
+    </p>
+
+    <div class="footer-links">
+        <a href="#home">Home</a>
+        <a href="#about">About Us</a>
+        <a href="#activities">Activities</a>
+        <a href="#contact">Contact</a>
+    </div>
+
+    <div class="copyright">
+        &copy; 2026 NGO Management System.
+        All Rights Reserved.
+    </div>
+
+</footer>
+
+</body>
+</html>

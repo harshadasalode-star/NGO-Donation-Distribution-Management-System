@@ -1,0 +1,125 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NGO Dashboard</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            background: #f1f5f9;
+            color: #101319;
+        }
+
+        header {
+            background: #166534;
+            color: white;
+            padding: 22px;
+            text-align: center;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 35px auto;
+            padding: 20px;
+        }
+
+        .welcome {
+            margin-bottom: 25px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            display: block;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px #00000012;
+            text-align: center;
+            text-decoration: none;
+            color: #11151b;
+        }
+
+        .card:hover {
+            background: #dcfce7;
+        }
+
+        .card h3 {
+            color: #166534;
+        }
+
+        .card p {
+            color: #64748b;
+        }
+
+        .logout {
+            display: inline-block;
+            margin-top: 25px;
+            background: #944f4f;
+            color: white;
+            padding: 11px 20px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <header>
+        <h1>NGO Management System</h1>
+        <p>NGO Dashboard</p>
+    </header>
+
+    <div class="container">
+
+        <div class="welcome">
+            <h2>Welcome to Your Dashboard!</h2>
+            <p>Manage your NGO's donations and distribution activities.</p>
+        </div>
+
+        <div class="cards">
+
+            <a class="card" href="/donors">
+                <h3>Donors</h3>
+                <p>Manage donor information.</p>
+            </a>
+
+            <a class="card" href="/donation">
+                <h3>Donations</h3>
+                <p>Manage received donations.</p>
+            </a>
+
+            <a class="card" href="/inventory">
+                <h3>Inventory</h3>
+                <p>View available resources.</p>
+            </a>
+
+            <a class="card" href="/distribution">
+                <h3>Distribution</h3>
+                <p>Manage resource distribution.</p>
+            </a>
+
+        </div>
+
+        <a class="logout" href="/">Logout</a>
+
+    </div>
+
+</body>
+</html>
+
+

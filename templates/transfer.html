@@ -1,0 +1,181 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <h2>NGO-to-NGO Transfer Management</h2>
+    <hr>
+
+    <h4>Create Transfer Request</h4>
+
+    <p>
+        <strong>From NGO:</strong>
+        {{ session.get("ngo_name", "Logged-in NGO") }}
+    </p>
+
+    <p>
+        <strong>Logged-in NGO ID:</strong>
+        {{ session.get("ngo_id", "Not logged in") }}
+    </p>
+
+    <form method="POST" action="/transfer">
+
+        <div class="mb-3">
+            <label class="form-label">To NGO</label>
+
+            <select name="to_ngo_id" class="form-control" required>
+                <option value="">Select Receiving NGO</option>
+
+                {% for ngo in ngo_list %}
+                    {% if ngo[0] != session.get("ngo_id") %}
+                    <option value="{{ ngo[0] }}">
+                        {{ ngo[1] }}
+                    </option>
+                    {% endif %}
+                {% endfor %}
+
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Resource Category</label>
+
+            <select name="category" class="form-control" required>
+                <option value="">Select Category</option>
+                <option value="Food">Food</option>
+                <option value="Clothes">Clothes</option>
+                <option value="Medicines">Medicines</option>
+                <option value="Books">Books</option>
+                <option value="Educational Materials">Educational Materials</option>
+                <option value="Financial Donations">Financial Donations</option>
+                <option value="Other Resources">Other Resources</option>
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Requested Quantity</label>
+
+            <input type="number"
+                   name="requested_quantity"
+                   class="form-control"
+                   min="0.01"
+                   step="0.01"
+                   required>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Request Date</label>
+
+            <input type="date"
+                   name="request_date"
+                   class="form-control"
+                   value="{{ today }}"
+                   required>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Remarks</label>
+
+            <textarea name="remarks"
+                      class="form-control"
+                      rows="3"
+                      placeholder="Enter transfer details"></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary">
+            Submit Transfer Request
+        </button>
+
+    </form>
+
+    <hr>
+
+    <h4>Transfer Requests</h4>
+
+    <div class="table-responsive">
+        <table class="table table-bordered table-striped">
+
+            <thead>
+                <tr>
+                    <th>Request ID</th>
+                    <th>From NGO</th>
+                    <th>To NGO</th>
+                    <th>Category</th>
+                    <th>Quantity</th>
+                    <th>Request Date</th>
+                    <th>Status</th>
+                    <th>Remarks</th>
+                    <th>Approved Date</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for transfer in transfer_list %}
+
+                <tr>
+                    <td>{{ transfer[0] }}</td>
+                    <td>{{ transfer[1] }}</td>
+                    <td>{{ transfer[2] }}</td>
+                    <td>{{ transfer[3] }}</td>
+                    <td>{{ transfer[4] }}</td>
+                    <td>{{ transfer[5] }}</td>
+                    <td>{{ transfer[6] }}</td>
+                    <td>{{ transfer[7] }}</td>
+                    <td>{{ transfer[8] or "-" }}</td>
+
+                    <td>
+                        {% if transfer[6] == "Pending"
+                              and (transfer[2] | trim | lower)
+                              == (session.get("ngo_name", "") | trim | lower) %}
+
+                            <form method="POST"
+                                  action="/transfer/update/{{ transfer[0] }}/approve"
+                                  class="mb-2">
+
+                                <button type="submit"
+                                        class="btn btn-success btn-sm">
+                                    Approve
+                                </button>
+
+                            </form>
+
+                            <form method="POST"
+                                  action="/transfer/update/{{ transfer[0] }}/reject">
+
+                                <button type="submit"
+                                        class="btn btn-danger btn-sm">
+                                    Reject
+                                </button>
+
+                            </form>
+
+                        {% else %}
+
+                            <span class="text-muted">No action</span>
+
+                        {% endif %}
+                    </td>
+                </tr>
+
+                {% else %}
+
+                <tr>
+                    <td colspan="10" class="text-center">
+                        No transfer requests found.
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+    </div>
+
+</div>
+
+{% endblock %}

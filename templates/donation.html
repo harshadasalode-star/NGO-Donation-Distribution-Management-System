@@ -1,0 +1,113 @@
+
+{% extends "base.html" %}
+
+{% block title %}Donations - NGO Management System{% endblock %}
+
+{% block content %}
+
+<h2 class="text-center mb-4">Donations Module</h2>
+
+<div class="card p-4 mx-auto" style="max-width: 650px;">
+
+    <h4 class="mb-3">Add New Donation</h4>
+
+    <form method="POST" action="/donation">
+
+        <div class="mb-3">
+            <label class="form-label">Donor ID</label>
+            <input type="number" name="donor_id" class="form-control" min="1" required>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">NGO ID</label>
+            <input type="number" name="ngo_id" class="form-control" min="1" required>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Category</label>
+            <select name="category" class="form-select" required>
+                <option value="">Select Category</option>
+                <option value="Food">Food</option>
+                <option value="Clothes">Clothes</option>
+                <option value="Medicines">Medicines</option>
+                <option value="Books">Books</option>
+                <option value="Educational Materials">Educational Materials</option>
+                <option value="Financial Donations">Financial Donations</option>
+                <option value="Other Resources">Other Resources</option>
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Donation Type</label>
+            <select name="donation_type" class="form-select" required>
+                <option value="">Select Donation Type</option>
+                <option value="Goods">Goods</option>
+                <option value="Money">Money</option>
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Quantity</label>
+            <input type="number" name="quantity" class="form-control" min="0" step="0.01">
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Amount</label>
+            <input type="number" name="amount" class="form-control" min="0" step="0.01">
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Donation Date</label>
+            <input type="date" name="donation_date" class="form-control" required>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Description</label>
+            <textarea name="description" class="form-control" rows="3"></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-success">Save Donation</button>
+        <a href="/ngo/dashboard" class="btn btn-secondary">Back to Dashboard</a>
+
+    </form>
+
+<hr class="my-4">
+
+<h3 class="mb-3">Donations List</h3>
+
+<div class="table-responsive">
+    <table class="table table-bordered table-striped">
+        <thead class="table-dark">
+            <tr>
+                <th>Donation ID</th>
+                <th>NGO ID</th>
+                <th>Donor ID</th>
+                <th>Category</th>
+                <th>Type</th>
+                <th>Quantity</th>
+                <th>Amount</th>
+                <th>Date</th>
+                <th>Description</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for donation in donations %}
+            <tr>
+                <td>{{ donation[0] }}</td>
+                <td>{{ donation[1] }}</td>
+                <td>{{ donation[2] }}</td>
+                <td>{{ donation[3] }}</td>
+                <td>{{ donation[4] }}</td>
+                <td>{{ donation[5] }}</td>
+                <td>{{ donation[6] }}</td>
+                <td>{{ donation[7] }}</td>
+                <td>{{ donation[8] }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+</div>
+
+{% endblock %}

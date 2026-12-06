@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <h2>Beneficiary Management</h2>
+    <hr>
+
+    <h4>Add New Beneficiary</h4>
+
+    <form method="POST" action="/beneficiaries">
+
+        <div class="mb-3">
+            <label>NGO ID</label>
+            <input type="number" name="ngo_id"
+                   class="form-control" value="1" required>
+        </div>
+
+        <div class="mb-3">
+            <label>Beneficiary Name</label>
+            <input type="text" name="beneficiary_name"
+                   class="form-control" required>
+        </div>
+
+        <div class="mb-3">
+            <label>Phone</label>
+            <input type="text" name="phone"
+                   class="form-control">
+        </div>
+
+        <div class="mb-3">
+            <label>Address</label>
+            <input type="text" name="address"
+                   class="form-control">
+        </div>
+
+        <div class="mb-3">
+            <label>Required Category</label>
+            <select name="required_category"
+                    class="form-control" required>
+                <option value="">Select Category</option>
+                <option value="Food">Food</option>
+                <option value="Clothes">Clothes</option>
+                <option value="Medicines">Medicines</option>
+                <option value="Books">Books</option>
+                <option value="Educational Materials">Educational Materials</option>
+                <option value="Financial Donations">Financial Donations</option>
+                <option value="Other Resources">Other Resources</option>
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label>Required Quantity</label>
+            <input type="number" name="required_quantity"
+                   class="form-control" min="0" step="0.01"
+                   value="0" required>
+        </div>
+
+        <button type="submit" class="btn btn-primary">
+            Add Beneficiary
+        </button>
+
+    </form>
+
+    <hr>
+
+    <h4>Beneficiary Records</h4>
+
+    <table class="table table-bordered table-striped">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>NGO ID</th>
+                <th>Name</th>
+                <th>Phone</th>
+                <th>Address</th>
+                <th>Required Category</th>
+                <th>Required Quantity</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for beneficiary in beneficiaries %}
+            <tr>
+                <td>{{ beneficiary[0] }}</td>
+                <td>{{ beneficiary[1] }}</td>
+                <td>{{ beneficiary[2] }}</td>
+                <td>{{ beneficiary[3] }}</td>
+                <td>{{ beneficiary[4] }}</td>
+                <td>{{ beneficiary[5] }}</td>
+                <td>{{ beneficiary[6] }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+</div>
+
+{% endblock %}
+

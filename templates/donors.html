@@ -1,0 +1,73 @@
+
+{% extends "base.html" %}
+
+{% block title %}Donors - NGO Management System{% endblock %}
+
+{% block content %}
+
+<h2 class="text-center mb-4">Donors Module</h2>
+
+<div class="card p-4 mx-auto" style="max-width: 600px;">
+
+    <h4 class="mb-3">Add New Donor</h4>
+
+    <form method="POST" action="/donors">
+
+        <div class="mb-3">
+            <label class="form-label">Donor Name</label>
+            <input type="text" name="donor_name" class="form-control" required>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Email</label>
+            <input type="email" name="email" class="form-control">
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Phone</label>
+            <input type="text" name="phone" class="form-control" maxlength="15">
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Address</label>
+            <textarea name="address" class="form-control" rows="3"></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-success">Save Donor</button>
+
+        <a href="/ngo/dashboard" class="btn btn-secondary">Back to Dashboard</a>
+
+    </form>
+
+<hr class="my-4">
+
+<h4 class="mb-3">Donors List</h4>
+
+<div class="table-responsive">
+    <table class="table table-bordered table-striped">
+        <thead class="table-success">
+            <tr>
+                <th>ID</th>
+                <th>Donor Name</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>Address</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for donor in donors %}
+            <tr>
+                <td>{{ donor[0] }}</td>
+                <td>{{ donor[1] }}</td>
+                <td>{{ donor[2] }}</td>
+                <td>{{ donor[3] }}</td>
+                <td>{{ donor[4] }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+</div>
+
+{% endblock %}
